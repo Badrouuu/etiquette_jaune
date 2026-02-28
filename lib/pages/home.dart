@@ -1,8 +1,29 @@
 import 'package:flutter/material.dart';
 
-class HomePage extends StatelessWidget {
+class HomePage extends StatefulWidget {
   const HomePage({super.key});
 
+  @override
+  State<HomePage> createState() => _HomePageState();
+}
+
+class _HomePageState extends State<HomePage> {
+
+  String? selectedValue = 'Tous';
+  String? selectedShopTypeValue = 'Tous les magasins';
+  List<DropdownMenuItem<String>> items = [
+    DropdownMenuItem(value: 'Poisson', child: Text('Poisson')),
+    DropdownMenuItem(value: 'Laitier', child: Text('Laitier')),
+    DropdownMenuItem(value: 'Viennoiserie', child: Text('Viennoiserie')),
+    DropdownMenuItem(value:'Tous', child: Text('Tous'))
+  ];
+  List<DropdownMenuItem<String>> shopTypes = [
+    DropdownMenuItem(value: 'Boulangerie', child: Text('Boulangeries')),
+    DropdownMenuItem(value: 'Traiteur', child: Text('Traiteur')),
+    DropdownMenuItem(value: 'Poissonerie', child: Text('Poissonerie')),
+    DropdownMenuItem(value:'Tous les magasins', child: Text('Tous les magasins'))
+  ];
+  
   @override
   Widget build(BuildContext context) {
     return  Scaffold(
@@ -20,17 +41,40 @@ class HomePage extends StatelessWidget {
                 offset: Offset(0, 3), // changes position of shadow
               )]
             ),
-            child: TextField(
-              decoration:InputDecoration(
-                filled: true,
-                fillColor: Colors.grey[200],
-                hintText: 'Rechercher un produit... ',
-                prefixIcon: Icon(Icons.search, color: Colors.grey[700]),
-                border: OutlineInputBorder(
-                  borderRadius: BorderRadius.circular(8),
-                  borderSide: BorderSide.none,
-                )
-              ),
+            child: Row(
+              children: [ 
+                Expanded(
+                  child: TextField(
+                    decoration:InputDecoration(
+                      filled: true,
+                      fillColor: Colors.grey[200],
+                      hintText: 'Rechercher un produit ',
+                      prefixIcon: Icon(Icons.search, color: Colors.grey[700]),
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(8),
+                        borderSide: BorderSide.none,
+                      )
+                    ),
+                  ),
+                ),DropdownButton(
+                  items: items,
+                   onChanged:(newvalue){
+                     setState(() {
+                       selectedValue = newvalue;
+                     });
+                   },
+                   value: selectedValue,
+                   ),
+                    DropdownButton(
+                      items: shopTypes,
+                      onChanged:(newshopvalue){
+                        setState(() {
+                          selectedShopTypeValue = newshopvalue;
+                        });
+                      },
+                      value: selectedShopTypeValue,
+                      )
+              ],
             ),
           )
           ],
